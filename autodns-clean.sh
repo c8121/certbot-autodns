@@ -1,15 +1,15 @@
 #!/bin/bash
 
 # Remove TXT Request
-reqFile="$(dirname "$0")/req/remove-txt.xml"
-if [ ! -f "$reqFile" ] ; then
-	echo "ERROR: Request file missing: $reqFile"
+removeReqFile="$(dirname "$0")/req/remove-txt.xml"
+if [ ! -f "$removeReqFile" ] ; then
+	echo "ERROR: Request file missing: $removeReqFile"
 	exit 1
 fi
 
 source "$(dirname "$0")/autodns-get-zone.sh"
 
-request=$(<"$reqFile")
+request=$(<"$removeReqFile")
 request="${request//\{\{AUTODNS_CONTEXT\}\}/$AUTODNS_CONTEXT}"
 request="${request//\{\{AUTODNS_USER\}\}/$AUTODNS_USER}"
 request="${request//\{\{AUTODNS_PWD\}\}/$AUTODNS_PWD}"

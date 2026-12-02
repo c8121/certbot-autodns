@@ -1,15 +1,15 @@
 #!/bin/bash
 
-source "$(dirname "$0")/autodns-common.sh"
-
 # Zone Request: Get zone data
-reqFile="$(dirname "$0")/req/zone-data.xml"
-if [ ! -f "$reqFile" ] ; then
-	echo "ERROR: Request file missing: $reqFile"
+getReqFile="$(dirname "$0")/req/zone-data.xml"
+if [ ! -f "$getReqFile" ] ; then
+	echo "ERROR: Request file missing: $getReqFile"
 	exit 1
 fi
 
-request=$(<"$reqFile")
+source "$(dirname "$0")/autodns-common.sh"
+
+request=$(<"$getReqFile")
 request="${request//\{\{AUTODNS_CONTEXT\}\}/$AUTODNS_CONTEXT}"
 request="${request//\{\{AUTODNS_USER\}\}/$AUTODNS_USER}"
 request="${request//\{\{AUTODNS_PWD\}\}/$AUTODNS_PWD}"

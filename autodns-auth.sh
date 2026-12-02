@@ -1,15 +1,15 @@
 #!/bin/bash
 
 # Create TXT Request
-reqFile="$(dirname "$0")/req/create-txt.xml"
-if [ ! -f "$reqFile" ] ; then
-	echo "ERROR: Request file missing: $reqFile"
+createReqFile="$(dirname "$0")/req/create-txt.xml"
+if [ ! -f "$createReqFile" ] ; then
+	echo "ERROR: Request file missing: $createReqFile"
 	exit 1
 fi
 
 source "$(dirname "$0")/autodns-get-zone.sh"
 
-request=$(<"$reqFile")
+request=$(<"$createReqFile")
 request="${request//\{\{AUTODNS_CONTEXT\}\}/$AUTODNS_CONTEXT}"
 request="${request//\{\{AUTODNS_USER\}\}/$AUTODNS_USER}"
 request="${request//\{\{AUTODNS_PWD\}\}/$AUTODNS_PWD}"

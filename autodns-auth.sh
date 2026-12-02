@@ -7,6 +7,16 @@ if [ ! -f "$createReqFile" ] ; then
 	exit 1
 fi
 
+if [ -z "$CERTBOT_DOMAIN" ] ; then
+  echo "ERROR: ENV var missing: \$CERTBOT_DOMAIN"
+  exit 1
+fi
+
+if [ -z "$CERTBOT_VALIDATION" ] ; then
+  echo "ERROR: ENV var missing: \$CERTBOT_VALIDATION"
+  exit 1
+fi
+
 source "$(dirname "$0")/autodns-get-zone.sh"
 
 request=$(<"$createReqFile")

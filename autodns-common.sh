@@ -1,4 +1,5 @@
 #!/bin/bash
+# Shared helper: checks dependencies (xpath, curl) and loads/validates the AutoDNS config file.
 
 # Requires xpath & curl
 if ! command -v "xpath" >/dev/null 2>&1 ; then

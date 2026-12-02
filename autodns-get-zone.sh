@@ -1,4 +1,5 @@
 #!/bin/bash
+# Shared helper: queries AutoDNS for the configured zone and sets $zoneName and $zoneNs.
 
 # Zone Request: Get zone data
 getReqFile="$(dirname "$0")/req/zone-data.xml"

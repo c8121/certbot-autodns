@@ -1,4 +1,5 @@
 #!/bin/bash
+# Certbot manual-cleanup-hook: removes the _acme-challenge TXT record via the AutoDNS API.
 
 # Remove TXT Request
 removeReqFile="$(dirname "$0")/req/remove-txt.xml"

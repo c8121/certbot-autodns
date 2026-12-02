@@ -1,4 +1,5 @@
 #!/bin/bash
+# Renews all certificates and runs an optional deploy.sh if at least one was renewed.
 set -e
 
 flagFile="/tmp/certbot-renewed"

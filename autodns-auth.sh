@@ -1,4 +1,5 @@
 #!/bin/bash
+# Certbot manual-auth-hook: creates the _acme-challenge TXT record via the AutoDNS API.
 
 # Create TXT Request
 createReqFile="$(dirname "$0")/req/create-txt.xml"

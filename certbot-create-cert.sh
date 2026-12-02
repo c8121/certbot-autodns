@@ -1,4 +1,5 @@
 #!/bin/bash
+# Requests a new certificate for a domain using the DNS-01 challenge with the AutoDNS hooks.
 set -e
 
 domain="$1"

@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <request>
-  <auth>
-    <user>{{AUTODNS_USER}}</user>
-    <password>{{AUTODNS_PWD}}</password>
-    <context>{{AUTODNS_CONTEXT}}</context>  
-  </auth>
-  <task>
-    <code>0202001</code>
-    <default>
-      <rr_add>
-        <name>_acme-challenge.{{CERTBOT_DOMAIN}}</name>
-        <ttl>600</ttl>
-        <type>txt</type>
-	<value>{{CERTBOT_VALIDATION}}</value>
-      </rr_add>
-    </default>
-    <zone>
-      <name>{{AUTODNS_ZONE_NAME}}</name>
-      <system_ns>{{AUTODNS_ZONE_NS}}</system_ns>
-    </zone>
-  </task>
+    <auth>
+        <user>{{AUTODNS_USER}}</user>
+        <password>{{AUTODNS_PWD}}</password>
+        <context>{{AUTODNS_CONTEXT}}</context>
+    </auth>
+    <task>
+        <code>0202001</code>
+        <default>
+            <rr_add>
+                <name>_acme-challenge.{{CERTBOT_DOMAIN}}</name>
+                <ttl>600</ttl>
+                <type>txt</type>
+                <value>{{CERTBOT_VALIDATION}}</value>
+            </rr_add>
+        </default>
+        <zone>
+            <name>{{AUTODNS_ZONE_NAME}}</name>
+            <system_ns>{{AUTODNS_ZONE_NS}}</system_ns>
+        </zone>
+    </task>
 </request>

@@ -18,7 +18,7 @@ config="$(dirname "$0")/config"
 if [ ! -f "$config" ] ; then
 	echo "ERROR: Config file not found: $config"
 	echo ""
-	echo "Create the config file '$config' with follwing content:"
+	echo "Create the config file '$config' with following content:"
 	echo ""
 	echo "\$AUTODNS_API_URL=\"https://gateway.autodns.com\""
 	echo "\$AUTODNS_CONTEXT=4"

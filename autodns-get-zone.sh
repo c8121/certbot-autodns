@@ -19,8 +19,8 @@ zoneData=$(curl -X POST "$AUTODNS_API_URL" \
 	-H "Content-Type: text/xml" \
 	--data "$request")
 
-zoneName=$(echo $zoneData | xpath -q -e 'response/result/data/zone/name/text()')
-zoneNs=$(echo $zoneData | xpath -q -e 'response/result/data/zone/system_ns/text()')
+zoneName=$(echo "$zoneData" | xpath -q -e 'response/result/data/zone/name/text()')
+zoneNs=$(echo "$zoneData" | xpath -q -e 'response/result/data/zone/system_ns/text()')
 
 echo "Zone: name=\"$zoneName\", ns=\"$zoneNs\""
 

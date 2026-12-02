@@ -21,11 +21,11 @@ request="${request//\{\{CERTBOT_VALIDATION\}\}/$CERTBOT_VALIDATION}"
 
 echo "Create TXT record"
 
-respone=$(curl -X POST "$AUTODNS_API_URL" \
+response=$(curl -X POST "$AUTODNS_API_URL" \
         -H "Content-Type: text/xml" \
         --data "$request")
 
-echo $respone
+echo "$response"
 
 echo "Sleeping 20 seconds..."
 sleep 20

@@ -20,8 +20,8 @@ request="${request//\{\{CERTBOT_DOMAIN\}\}/$CERTBOT_DOMAIN}"
 
 echo "Remove TXT record"
 
-respone=$(curl -X POST "$AUTODNS_API_URL" \
+response=$(curl -X POST "$AUTODNS_API_URL" \
         -H "Content-Type: text/xml" \
         --data "$request")
 
-echo $respone
+echo "$response"

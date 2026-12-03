@@ -38,5 +38,40 @@ response=$(curl -X POST "$AUTODNS_API_URL" \
 
 echo "$response"
 
-echo "Sleeping 20 seconds..."
-sleep 20
+# Wait until public resolvers return the new TXT value.
+# Queries the certificate name, so the CNAME delegation is followed as Let's Encrypt does.
+recordName="_acme-challenge.$CERTBOT_DOMAIN"
+timeout="${AUTODNS_PROPAGATION_TIMEOUT:-300}"
+interval="${AUTODNS_PROPAGATION_INTERVAL:-10}"
+
+echo "Initial waiting $interval for propagation..."
+sleep "$interval"
+
+echo "Waiting for $recordName on resolvers $AUTODNS_CHECK_RESOLVERS (timeout ${timeout}s)..."
+
+elapsed=0
+while true ; do
+	missing=""
+	for resolver in $AUTODNS_CHECK_RESOLVERS ; do
+	  echo "> dig $recordName @$resolver"
+	  answer=$(dig +short TXT "$recordName" "@$resolver")
+    echo "> [$resolver] $(echo "$answer" | tr '\n' ' ')"
+		if ! grep -qxF "\"$CERTBOT_VALIDATION\"" <<< "$answer" ; then
+			missing="$missing $resolver"
+		fi
+	done
+
+	if [ -z "$missing" ] ; then
+		echo "TXT record visible on all resolvers after ${elapsed}s"
+		break
+	fi
+
+	if [ "$elapsed" -ge "$timeout" ] ; then
+		echo "ERROR: TXT record not visible after ${timeout}s on:$missing"
+		exit 1
+	fi
+
+	echo "Not yet on:$missing (${elapsed}s)"
+	sleep "$interval"
+	elapsed=$((elapsed + interval))
+done

@@ -10,7 +10,7 @@
         <default>
             <rr_add>
                 <name>_acme-challenge.{{CERTBOT_DOMAIN}}</name>
-                <ttl>600</ttl>
+                <ttl>60</ttl>
                 <type>txt</type>
                 <value>{{CERTBOT_VALIDATION}}</value>
             </rr_add>

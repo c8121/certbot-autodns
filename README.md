@@ -74,8 +74,6 @@ sudo apt install certbot curl libxml-xpath-perl
    | `AUTODNS_USER` / `AUTODNS_PWD` | API user credentials |
    | `AUTODNS_ZONE_NAME` | The zone in which the `_acme-challenge` TXT records are created |
 
-   > Note: the example printed by `autodns-common.sh` when the config is missing shows a leading `$` before each variable name. Leave it out; the file is sourced by bash and must use plain `NAME="value"` assignments as shown above.
-
    The scripts also remove group/other permissions from `config` automatically on every run.
 
 ## Usage

@@ -21,11 +21,11 @@ if [ ! -f "$config" ] ; then
 	echo ""
 	echo "Create the config file '$config' with following content:"
 	echo ""
-	echo "\$AUTODNS_API_URL=\"https://gateway.autodns.com\""
-	echo "\$AUTODNS_CONTEXT=4"
-	echo "\$AUTODNS_USER=\"username\""
-	echo "\$AUTODNS_PWD=\"actual-password\""
-	echo "\$AUTODNS_ZONE_NAME=\"zone-name-to-create-txt.com\""
+	echo "AUTODNS_API_URL=\"https://gateway.autodns.com\""
+	echo "AUTODNS_CONTEXT=4"
+	echo "AUTODNS_USER=\"username\""
+	echo "AUTODNS_PWD=\"actual-password\""
+	echo "AUTODNS_ZONE_NAME=\"zone-name-to-create-txt.com\""
 	echo ""
 	exit 1
 fi

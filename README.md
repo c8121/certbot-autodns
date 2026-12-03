@@ -145,6 +145,11 @@ Run the renewal script daily; Certbot only renews certificates that are close to
 
 If your distribution already ships a `certbot.timer` or `/etc/cron.d/certbot`, it will renew too, but without running `deploy.sh`. Disable it or keep only one of the two.
 
+```bash
+sudo systemctl stop certbot.timer
+sudo systemctl disable certbot.timer
+```
+
 ## Limitations
 
 - Only one AutoDNS zone (`AUTODNS_ZONE_NAME`) is configured; all TXT records are created in that zone.

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Tests the hooks without Certbot: creates a TXT record with a random value, waits until it is visible, then removes it.
 
 CERTBOT_DOMAIN="$1"
 if [ -z "$CERTBOT_DOMAIN" ] ; then

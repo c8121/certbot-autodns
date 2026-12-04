@@ -10,7 +10,7 @@
         <default>
             <rr_rem>
                 <name>_acme-challenge.{{CERTBOT_DOMAIN}}</name>
-                <ttl>600</ttl>
+                <ttl>60</ttl>
                 <type>txt</type>
                 <value>*</value>
             </rr_rem>

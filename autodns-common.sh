@@ -45,7 +45,6 @@ if [ -z "$AUTODNS_CONTEXT" ] ; then echo "ERROR: Missing config var AUTODNS_CONT
 if [ -z "$AUTODNS_USER" ] ; then echo "ERROR: Missing config var AUTODNS_USER" && exit 1 ; fi
 if [ -z "$AUTODNS_PWD" ] ; then echo "ERROR: Missing config var AUTODNS_PWD" && exit 1 ; fi
 if [ -z "$AUTODNS_ZONE_NAME" ] ; then echo "ERROR: Missing config var AUTODNS_ZONE_NAME" && exit 1 ; fi
-if [ -z "$AUTODNS_CHECK_RESOLVERS" ] ; then echo "ERROR: Missing config var AUTODNS_CHECK_RESOLVERS" && exit 1 ; fi
 
 # Protect config
 chmod go-rwx "$config"

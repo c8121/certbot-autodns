@@ -44,8 +44,13 @@ recordName="_acme-challenge.$CERTBOT_DOMAIN"
 timeout="${AUTODNS_PROPAGATION_TIMEOUT:-300}"
 interval="${AUTODNS_PROPAGATION_INTERVAL:-10}"
 
-echo "Initial waiting $interval for propagation..."
+echo "Initial waiting $interval seconds for propagation of $recordName..."
 sleep "$interval"
+
+if [ -z "$AUTODNS_CHECK_RESOLVERS" ] ; then
+  echo "No external resolvers configured (AUTODNS_CHECK_RESOLVERS), will not check & wait again."
+  exit 0
+fi
 
 echo "Waiting for $recordName on resolvers $AUTODNS_CHECK_RESOLVERS (timeout ${timeout}s)..."
 

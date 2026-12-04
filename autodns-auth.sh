@@ -49,10 +49,9 @@ sleep "$interval"
 
 if [ -z "$AUTODNS_CHECK_RESOLVERS" ] ; then
   echo "No external resolvers configured (AUTODNS_CHECK_RESOLVERS), will not check & wait again."
-  exit 0
+else
+  echo "Waiting for $recordName on resolvers $AUTODNS_CHECK_RESOLVERS (timeout ${timeout}s)..."
 fi
-
-echo "Waiting for $recordName on resolvers $AUTODNS_CHECK_RESOLVERS (timeout ${timeout}s)..."
 
 elapsed=0
 while true ; do
